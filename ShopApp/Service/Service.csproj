@@ -6,4 +6,12 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Helpers\Exceptions\" />
+    <Folder Include="Helpers\Extensions\" />
+    <Folder Include="Helpers\Enums\" />
+    <Folder Include="Helpers\Constants\" />
+    <Folder Include="Services\IServices\" />
+  </ItemGroup>
+
 </Project>
