@@ -15,5 +15,7 @@
         public const string CreateSuccess = "Uğurla yaradıldı.";
         public const string UpdateSuccess = "Uğurla yeniləndi.";
         public const string DeleteSuccess = "Uğurla silindi.";
+        public const string CategoryNameExists = "Bu adda kateqoriya artıq mövcuddur.";
+        public const string ProductNameExists = "Bu adda məhsul artıq mövcuddur.";
     }
 }

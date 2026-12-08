@@ -21,6 +21,8 @@ namespace Service.Services
         {
             if (string.IsNullOrWhiteSpace(name))                          
                 throw new ValidationException(ResponseMessage.NameRequired);
+            if (GetAll().Any(c => c.Name.EqualsIgnoreCase(name.Trim())))
+                throw new ValidationException(ResponseMessage.CategoryNameExists);
 
             var category = new Category { Name = name.Trim() };           
             _categoryRepository.Create(category);
@@ -31,7 +33,7 @@ namespace Service.Services
             var category = GetById(id);
             if (_productRepository.GetAll().Any(p => p.Category.Id == id))
                 throw new ValidationException(ResponseMessage.CategoryHasProducts);
-
+            
             _categoryRepository.Delete(category);
         }
 
@@ -62,13 +64,15 @@ namespace Service.Services
         {
             return GetAll().OrderBy(c => c.Name).ToList(); 
         }
-
         public void Update(int id, string name)
         {
             if (string.IsNullOrWhiteSpace(name))
                 throw new ValidationException(ResponseMessage.NameRequired);
 
             var category = GetById(id);
+
+            if (GetAll().Any(c => c.Id != id && c.Name.EqualsIgnoreCase(name.Trim())))
+                throw new ValidationException(ResponseMessage.CategoryNameExists);
 
             category.Name = name.Trim();
         }
