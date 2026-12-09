@@ -62,7 +62,30 @@ while (true)
             case Operation.GetAllCategories:   
                 categoryController.GetAll();
                 break;
-
+            case Operation.CreateProduct:
+                productController.Create();
+                break;
+            case Operation.UpdateProduct:
+                productController.Update();
+                break;
+            case Operation.DeleteProductById:
+                productController.Delete();
+                break;
+            case Operation.GetProductById:
+                productController.GetById();
+                break;
+            case Operation.SearchProductsByName:
+                productController.SearchByName();
+                break;
+            case Operation.FilterProductsByCategoryName:
+                productController.FilterByCategoryName();
+                break;
+            case Operation.SortProductsByPrice:
+                productController.SortByPrice();
+                break;
+            case Operation.GetAllProducts:
+                productController.GetAll();
+                break;
             default:
                 Console.WriteLine(ResponseMessage.InvalidInput);
                 break;

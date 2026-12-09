@@ -36,9 +36,14 @@ namespace ShopApp.Controllers
 
         public void GetAll()
         {
-            ShowList(_categoryService.GetAll());
+            var list = _categoryService.GetAll();
+            if (list.Count == 0)
+            {
+                Console.WriteLine(ResponseMessage.ListEmpty);
+                return;
+            }
+            ShowList(list);
         }
-
         public void Update()
         {
             GetAll();
